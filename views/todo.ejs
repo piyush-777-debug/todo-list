@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Todo List</title>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white w-full max-w-md rounded-xl shadow-lg p-6">
+    
+    <!-- Header with Logout -->
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-bold text-gray-800">My Todo List</h1>
+      <a href="/logout" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+        Logout
+      </a>
+    </div>
+
+    <!-- Add Todo -->
+    <form action="/addtodo" method="POST" class="flex mb-6">
+      <input type="text" name="title" placeholder="Enter new task"
+        class="flex-1 px-4 py-2 border rounded-l-lg focus:outline-none focus:ring focus:ring-blue-400" required>
+      <button type="submit"
+        class="bg-blue-600 text-white px-6 py-2 rounded-r-lg hover:bg-blue-700 transition">
+        Add
+      </button>
+    </form>
+
+    <!-- Todo Items -->
+    <ul class="space-y-3">
+      <% if (user && user.todo && user.todo.length > 0) { %>
+        <% user.todo.forEach(function(todo) { %>
+          <li class="flex justify-between items-center bg-gray-50 px-4 py-2 rounded-lg shadow-sm">
+            <span class="text-black-700 font-bold"><%= todo.title %></span>
+            <form action="/delete/<%= todo._id %>" method="POST">
+              <button class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition" type="submit">
+                Delete
+              </button>
+            </form>
+          </li>
+        <% }) %>
+      <% } else { %>
+        <li class="bg-gray-50 px-4 py-2 rounded-lg shadow-sm text-center">
+          No tasks yet!
+        </li>
+      <% } %>
+    </ul>
+
+  </div>
+</body>
+</html>
